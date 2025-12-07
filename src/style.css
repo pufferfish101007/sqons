@@ -1,0 +1,35 @@
+:root {
+  --color1: black;
+  --color2: #373fff;
+}
+
+body {
+  font-family: "Computer Modern Sans", sans-serif;
+  margin: 2em;
+  color: var(--color1);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+h1 {
+  color: var(--color2);
+}
+
+hr {
+  border-color: var(--color2);
+  margin: 2em auto;
+}
+
+a.hidden-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+em {
+  color: var(--color2);
+}

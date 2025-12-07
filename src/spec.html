@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>SQONS specification</title>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="https://cdn.rawgit.com/dreampulse/computer-modern-web-font/master/fonts.css"
+    />
+    <link rel="stylesheet" href="/sqons/style.css" />
+  </head>
+  <body>
+    
+    <nav>
+      <a href="/sqons/">Homepage</a> | <a href="/sqons/spec.html">Spec</a> | <a href="/sqons/examples.html">Examples</a><br><br>
+      <form action="/sqons/search.html" method="GET">
+        <label for="q">Search:</label> <input type="text" name="q"/> <button type="submit">Go</button>
+      </form>
+    </nav>
+    <main>
+      <h1>SQONS specification v0.0.0</h1>
+      <p>This is a technical specification which is not particularly human readable. A more friendly spec will come soon hopefully.</p>
+      <p><em id="label"><a href="#label" class="hidden-link">label</a></em> := <em><a href="#sequence(item,delim)" class="hidden-link">sequence</a>(</em><em><a href="#sublabel" class="hidden-link">sublabel</a></em>, "-"<em>)</em></p><p><em id="sublabel"><a href="#sublabel" class="hidden-link">sublabel</a></em> := <em><a href="#descriptor" class="hidden-link">descriptor</a></em>&ensp;<em><a href="#identifier" class="hidden-link">identifier</a></em></p><p><em id="identifier"><a href="#identifier" class="hidden-link">identifier</a></em> := <br>&nbsp;&nbsp;&nbsp;&nbsp;"gender"<br>&nbsp;&nbsp;&nbsp;&nbsp;| <em><a href="#attraction" class="hidden-link">attraction</a></em><br>&nbsp;&nbsp;&nbsp;&nbsp;| ( <em><a href="#attraction" class="hidden-link">attraction</a></em>&ensp;"gender" <em style="color: initial">, gender</em> )</p><p><em id="attraction"><a href="#attraction" class="hidden-link">attraction</a></em> := <em><a href="#sequence(item,delim)" class="hidden-link">sequence</a>(</em><em><a href="#baseAttraction" class="hidden-link">baseAttraction</a></em>, "a" <em style="color: initial"></em><em>)</em>&ensp;( "u" <em style="color: initial"></em> )<sup>?</sup>&ensp;"al" <em style="color: initial"></em></p><p><em id="baseAttraction"><a href="#baseAttraction" class="hidden-link">baseAttraction</a></em> := <br>&nbsp;&nbsp;&nbsp;&nbsp;"rom" <em style="color: initial">romantic attraction</em><br>&nbsp;&nbsp;&nbsp;&nbsp;| "platon" <em style="color: initial">platonic attraction</em><br>&nbsp;&nbsp;&nbsp;&nbsp;| "sex" <em style="color: initial">sexual attraction</em><br>&nbsp;&nbsp;&nbsp;&nbsp;| "sens" <em style="color: initial">sensual attraction</em></p><p><em id="descriptor"><a href="#descriptor" class="hidden-link">descriptor</a></em> := <em><a href="#sequence(item,delim)" class="hidden-link">sequence</a>(</em><em><a href="#qualifier" class="hidden-link">qualifier</a></em>&ensp;( "("&ensp;<em><a href="#condition" class="hidden-link">condition</a></em>&ensp;")" )<sup>?</sup>, ","<em>)</em></p><p><em id="qualifier"><a href="#qualifier" class="hidden-link">qualifier</a></em> := <em><a href="#bracketSequence(item,delim)" class="hidden-link">bracketSequence</a>(</em><em><a href="#baseQualifier" class="hidden-link">baseQualifier</a></em>, ","<em>)</em></p><p><em id="baseQualifier"><a href="#baseQualifier" class="hidden-link">baseQualifier</a></em> := <br>&nbsp;&nbsp;&nbsp;&nbsp;"ma" <em style="color: initial">man/men</em><br>&nbsp;&nbsp;&nbsp;&nbsp;| "woma" <em style="color: initial">woman/women</em><br>&nbsp;&nbsp;&nbsp;&nbsp;| "fin" <em style="color: initial">feminine</em><br>&nbsp;&nbsp;&nbsp;&nbsp;| "min" <em style="color: initial">masculine</em><br>&nbsp;&nbsp;&nbsp;&nbsp;| "nin" <em style="color: initial">androgynous</em><br>&nbsp;&nbsp;&nbsp;&nbsp;| "null"<br>&nbsp;&nbsp;&nbsp;&nbsp;| "enby" <em style="color: initial">non-binary</em><br>&nbsp;&nbsp;&nbsp;&nbsp;| "cass" <em style="color: initial"></em><br>&nbsp;&nbsp;&nbsp;&nbsp;| "an" <em style="color: initial">lacking/non-existent</em><br>&nbsp;&nbsp;&nbsp;&nbsp;| "allo" <em style="color: initial">existing</em></p><p><em id="condition"><a href="#condition" class="hidden-link">condition</a></em> := <em><a href="#sequence(item,delim)" class="hidden-link">sequence</a>(</em><br>&nbsp;&nbsp;&nbsp;&nbsp;<em><a href="#conditionModifier" class="hidden-link">conditionModifier</a></em><br>&nbsp;&nbsp;&nbsp;&nbsp;| <em><a href="#baseCondition" class="hidden-link">baseCondition</a></em>, ","<em>)</em></p><p><em id="baseCondition"><a href="#baseCondition" class="hidden-link">baseCondition</a></em> := <br>&nbsp;&nbsp;&nbsp;&nbsp;<em><a href="#fraction" class="hidden-link">fraction</a></em><br>&nbsp;&nbsp;&nbsp;&nbsp;| "noct" <em style="color: initial">at night</em><br>&nbsp;&nbsp;&nbsp;&nbsp;| "di" <em style="color: initial">during the day</em><br>&nbsp;&nbsp;&nbsp;&nbsp;| "spike"<br>&nbsp;&nbsp;&nbsp;&nbsp;| "fluid"<br>&nbsp;&nbsp;&nbsp;&nbsp;| "flux"<br>&nbsp;&nbsp;&nbsp;&nbsp;| "recipro" <em style="color: initial">when reciprocated</em></p><p><em id="conditionModifier"><a href="#conditionModifier" class="hidden-link">conditionModifier</a></em> := ( <em><a href="#bracketSequence(item,delim)" class="hidden-link">bracketSequence</a>(</em><br>&nbsp;&nbsp;&nbsp;&nbsp;"pre" <em style="color: initial">before</em><br>&nbsp;&nbsp;&nbsp;&nbsp;| "peri" <em style="color: initial">during</em><br>&nbsp;&nbsp;&nbsp;&nbsp;| "post" <em style="color: initial">after</em><br>&nbsp;&nbsp;&nbsp;&nbsp;| "a" <em style="color: initial">not</em>, ","<em>)</em>&ensp;<em><a href="#bracketSequence(item,delim)" class="hidden-link">bracketSequence</a>(</em><br>&nbsp;&nbsp;&nbsp;&nbsp;<em><a href="#attraction" class="hidden-link">attraction</a></em><br>&nbsp;&nbsp;&nbsp;&nbsp;| <em><a href="#baseCondition" class="hidden-link">baseCondition</a></em>, ","<em>)</em> )</p><p><em id="sequence(item,delim)"><a href="#sequence(item,delim)" class="hidden-link">sequence(item,delim)</a></em> := ( <em>item</em>&ensp;<em>delim</em> )<sup>*</sup>&ensp;<em>item</em></p><p><em id="bracketSequence(item,delim)"><a href="#bracketSequence(item,delim)" class="hidden-link">bracketSequence(item,delim)</a></em> := <br>&nbsp;&nbsp;&nbsp;&nbsp;( "("&ensp;( <em>item</em>&ensp;<em>delim</em> )<sup>+</sup>&ensp;")"&ensp;<em>item</em> )<br>&nbsp;&nbsp;&nbsp;&nbsp;| <em>item</em></p><p><em id="fraction"><a href="#fraction" class="hidden-link">fraction</a></em> := <em style="color: initial">Some decimal number between 0 and 1</em></p>
+    </main>
+    <footer>
+      <hr />
+      &copy; 2024 - present
+      <a class="hidden-link" href="/"
+        >pufferfish101007</a
+      >
+      <br />
+      This webpage is hosted using <a href="https://fastly.com">Fastly</a> Compute@edge and uses
+      the Computer Modern font, which is distributed under the X11 license.
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "scripts": {
+    "build": "node build-spec.js"
+  },
+  "dependencies": {
+    "json5": "^2.2.3",
+    "@desertnet/pcre": "^0.0.2"
+  }
+}

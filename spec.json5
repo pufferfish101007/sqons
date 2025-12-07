@@ -1,0 +1,125 @@
+{
+  label: [
+    'func',
+    'sequence(item,delim)',
+    '#sublabel',
+    '-'
+  ],
+  sublabel: [
+    'inOrder',
+    '#descriptor',
+    '#identifier'
+  ],
+  identifier: [
+    'oneOf',
+    'gender',
+    '#attraction',
+    [
+      'brackets', [
+        'inOrder', 
+        '#attraction', 
+        ['word', 'gender', ', gender']
+      ]
+    ]
+  ],
+  attraction: [
+    'inOrder',
+    [
+      'func',
+      'sequence(item,delim)',
+      '#baseAttraction',
+      ['word', 'a', '']
+    ],
+    ['maybe', ['word', 'u', '']],
+    [ 'word', 'al', '']
+  ],
+  baseAttraction: [
+    'oneOf',
+    ['word', 'rom', 'romantic attraction'],
+    ['word', 'platon', 'platonic attraction'],
+    ['word', 'sex', 'sexual attraction'],
+    ['word', 'sens',  'sensual attraction']
+  ],
+  descriptor: [
+    'inOrder',
+    [ 
+      'func',
+      'sequence(item,delim)',
+      [
+        'inOrder',
+        '#qualifier',
+        [
+          'maybe',
+          [
+            'inOrder',
+            '(',
+            '#condition',
+            ')'
+          ]
+        ]
+      ],
+      ','
+    ]
+  ],
+  qualifier: ['func', 'bracketSequence(item,delim)', '#baseQualifier', ','],
+  baseQualifier: [
+    'oneOf',
+    ['word', 'ma', 'man/men'],
+    ['word', 'woma', 'woman/women'],
+    ['word', 'fin', 'feminine'],
+    ['word', 'min', 'masculine'],
+    ['word', 'nin', 'androgynous'],
+    'null',
+    ['word', 'enby', 'non-binary'],
+    ['word', 'cass', ''],
+    ['word', 'an', 'lacking/non-existent'],
+    ['word', 'allo', 'existing']
+  ],
+  condition: [
+    'func',
+    'sequence(item,delim)',
+    ['oneOf', '#conditionModifier', '#baseCondition'],
+    ','
+  ],
+  baseCondition: [
+    'oneOf',
+    '#fraction',
+    ['word', 'noct', 'at night'],
+    ['word', 'di', 'during the day'],
+    'spike',
+    'fluid',
+    'flux',
+    ['word', 'recipro', 'when reciprocated']
+  ],
+  conditionModifier: [
+    'brackets',
+    [
+      'inOrder',
+      [
+        'func',
+        'bracketSequence(item,delim)',
+        [
+          'oneOf',
+          ['word', 'pre', 'before'],
+          ['word', 'peri', 'during'],
+          ['word', 'post', 'after'],
+          ['word', 'a', 'not']
+        ],
+        ','
+      ],
+      [
+        'func', 
+        'bracketSequence(item,delim)',
+        [
+          'oneOf',
+          '#attraction',
+          '#baseCondition'
+        ],
+        ','
+      ]
+    ]
+  ],
+  'sequence(item,delim)': ['inOrder', ['zeroOrMore', ['inOrder', '.item', '.delim']], '.item'],
+  'bracketSequence(item,delim)': ['oneOf', ['brackets', ['inOrder', '(', ['oneOrMore', ['inOrder',  '.item', '.delim']],')', '.item']], '.item'],
+  fraction: ['descriptor', 'Some decimal number between 0 and 1']
+}
